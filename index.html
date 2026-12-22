@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Ariana Helena — luxury event planning and management across the United Kingdom and United States.">
+  <title>Ariana Helena | Luxury Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #11100f;
+      --ink-soft: #1b1916;
+      --cream: #f5f0e8;
+      --paper: #fbf9f5;
+      --gold: #c7a66a;
+      --gold-light: #e5d1a6;
+      --muted: #aaa39a;
+      --line: rgba(199,166,106,.32);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    .topline { height: 3px; background: linear-gradient(90deg,#8c6b36,var(--gold-light),#8c6b36); }
+    header {
+      position: absolute; z-index: 5; top: 3px; left: 0; width: 100%;
+      padding: 25px 7%; display: flex; align-items: center; justify-content: space-between;
+      color: white; border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .brand { text-decoration: none; font: 600 27px var(--serif); letter-spacing: 3px; white-space: nowrap; }
+    .brand span { color: var(--gold-light); }
+    nav { display: flex; align-items: center; gap: 29px; }
+    nav a { text-decoration: none; text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; color: rgba(255,255,255,.86); }
+    nav a:hover { color: var(--gold-light); }
+    .nav-cta { border: 1px solid var(--gold); padding: 12px 17px; }
+    .hero {
+      min-height: 760px; height: 100svh; max-height: 1000px; position: relative;
+      display: grid; place-items: center; text-align: center; color: white; overflow: hidden;
+      background: linear-gradient(90deg,rgba(12,11,10,.68),rgba(12,11,10,.28),rgba(12,11,10,.58)),
+        linear-gradient(0deg,rgba(12,11,10,.45),transparent 55%),
+        url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2200&q=85") center/cover;
+    }
+    .hero-content { width: min(850px,90%); padding-top: 90px; }
+    .eyebrow { color: var(--gold-light); font-size: 10px; letter-spacing: 4px; text-transform: uppercase; }
+    h1 { font: 400 clamp(58px,8vw,108px)/.9 var(--serif); margin: 25px 0; letter-spacing: -2px; }
+    h1 em { font-weight: 400; color: var(--gold-light); }
+    .hero p { max-width: 550px; margin: 0 auto 34px; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.9; font-weight: 300; }
+    .button { display: inline-block; padding: 16px 27px; background: var(--gold); color: #17130d; text-decoration: none; text-transform: uppercase; letter-spacing: 1.7px; font-size: 10px; font-weight: 600; border: 1px solid var(--gold); transition: .25s; }
+    .button:hover { background: transparent; color: white; }
+    .hero .outline { margin-left: 10px; background: transparent; color: white; border-color: rgba(255,255,255,.65); }
+    .hero .outline:hover { background: white; color: var(--ink); }
+    .scroll-note { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.7); }
+    .section { padding: 110px 8%; }
+    .section-heading { text-align: center; max-width: 690px; margin: 0 auto 55px; }
+    .kicker { text-transform: uppercase; letter-spacing: 3px; color: #9b7842; font-size: 10px; }
+    h2 { font: 500 clamp(42px,5vw,65px)/.98 var(--serif); margin: 15px 0; }
+    .section-heading p, .intro-copy p { color: #6e6962; line-height: 1.9; font-size: 13px; }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; background: var(--paper); }
+    .intro-image { min-height: 540px; background: url("https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1100&q=85") center/cover; position: relative; }
+    .intro-image:after { content:""; position:absolute; inset:18px -18px -18px 18px; border:1px solid var(--gold); pointer-events:none; }
+    .intro-copy { padding: 25px 0; }
+    .intro-copy h2 { max-width: 480px; }
+    .signature { margin-top: 28px; color: #9b7842; font: italic 28px var(--serif); }
+    .services { background: var(--ink); color: white; }
+    .services .section-heading p { color: #b8b1a7; }
+    .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+    .service-card { min-height: 275px; border: 1px solid var(--line); padding: 30px 23px; transition: .25s; }
+    .service-card:hover { background: #211e19; transform: translateY(-4px); }
+    .service-number { color: var(--gold); font: 25px var(--serif); }
+    .service-card h3 { margin: 42px 0 12px; font: 500 27px var(--serif); }
+    .service-card p { color: #b9b3aa; font-size: 12px; line-height: 1.8; }
+    .experience { background: #eee8de; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
+    .experience-image { min-height: 480px; background: url("https://images.unsplash.com/photo-1507504031003-b417219a0ifie?auto=format&fit=crop&w=1100&q=85") center/cover; }
+    .experience-copy p { color: #6e6962; font-size: 13px; line-height: 1.95; }
+    .locations { background: var(--paper); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .location-card { min-height: 310px; position: relative; display: flex; align-items: end; padding: 32px; color: white; overflow: hidden; background-size: cover; background-position: center; }
+    .location-card:before { content:""; position:absolute; inset:0; background: linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.08)); }
+    .location-card > div { position: relative; }
+    .location-card h3 { font: 500 42px var(--serif); margin: 5px 0; }
+    .location-card p { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+    .uk { background-image:url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1100&q=85"); }
+    .us { background-image:url("https://images.unsplash.com/photo-1490642914619-7955a3fd483c?auto=format&fit=crop&w=1100&q=85"); }
+    .gallery { background: #f0ebe3; }
+    .gallery-grid { display:grid; grid-template-columns:1.15fr .85fr .85fr; grid-template-rows:210px 210px; gap:12px; }
+    .gallery-grid img { width:100%; height:100%; object-fit:cover; display:block; }
+    .gallery-grid img:first-child { grid-row:span 2; }
+    .booking { background: var(--ink); color: white; }
+    .booking .section-heading p { color:#b8b1a7; }
+    form { max-width: 780px; margin: 0 auto; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    label { display:block; color:#d8d0c5; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:8px; }
+    input, select, textarea { width:100%; padding:15px 14px; color:white; background:#201e1a; border:1px solid #494239; border-radius:0; font: 12px var(--sans); outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); }
+    select option { background:#201e1a; }
+    .field { margin-bottom:17px; }
+    .full { grid-column:1/-1; }
+    textarea { min-height:120px; resize:vertical; }
+    .form-submit { cursor:pointer; width:100%; margin-top:5px; }
+    .form-note { color:#aaa39a; font-size:10px; line-height:1.7; text-align:center; margin-top:15px; }
+    #form-result { color:var(--gold-light); text-align:center; font-size:12px; margin-top:16px; min-height:18px; }
+    footer { padding:55px 8% 25px; background:#0b0a09; color:white; text-align:center; }
+    footer .brand { display:inline-block; }
+    footer p { color:#9c958b; font-size:11px; line-height:1.9; margin:13px 0; }
+    .footer-line { border-top:1px solid #302b24; margin-top:35px; padding-top:20px; font-size:9px; letter-spacing:1px; color:#81796e; }
+    @media (max-width:900px) {
+      header { padding:20px 5%; }
+      nav { gap:14px; }
+      nav a { font-size:9px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      .section { padding:85px 6%; }
+    }
+    @media (max-width:650px) {
+      header { position:absolute; align-items:flex-start; gap:14px; flex-direction:column; }
+      .brand { font-size:23px; }
+      nav { width:100%; flex-wrap:wrap; gap:12px 17px; }
+      nav a { font-size:8px; }
+      .nav-cta { padding:8px 10px; }
+      .hero { min-height:720px; }
+      .hero .outline { margin:10px 0 0; }
+      .intro, .experience { grid-template-columns:1fr; gap:40px; }
+      .intro-image { min-height:360px; margin-right:12px; }
+      .experience-image { min-height:330px; }
+      .service-grid { grid-template-columns:1fr 1fr; }
+      .service-card { min-height:245px; padding:22px 16px; }
+      .service-card h3 { font-size:23px; margin-top:30px; }
+      .location-grid { grid-template-columns:1fr; }
+      .location-card { min-height:260px; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:180px 180px; }
+      .gallery-grid img:first-child { grid-row:auto; }
+      .form-grid { grid-template-columns:1fr; gap:0; }
+      .full { grid-column:auto; }
+      .section { padding:75px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <a class="brand" href="#home">ARIANA <span>HELENA</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">Our story</a>
+      <a href="#services">Services</a>
+      <a href="#destinations">Locations</a>
+      <a href="#gallery">Gallery</a>
+      <a class="nav-cta" href="#booking">Enquire</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Luxury event planning · UK & USA</div>
+        <h1>Moments made<br><em>magnificent.</em></h1>
+        <p>Thoughtfully curated celebrations, beautifully executed. We bring your vision to life with considered details and a personal touch.</p>
+        <a class="button" href="#booking">Begin your experience</a>
+        <a class="button outline" href="#services">Explore our services</a>
+      </div>
+      <div class="scroll-note">Discover the Ariana Helena experience</div>
+    </section>
+
+    <section class="section intro" id="about">
+      <div class="intro-image" role="img" aria-label="Elegant event table styling"></div>
+      <div class="intro-copy">
+        <div class="kicker">The art of celebration</div>
+        <h2>Every detail tells a story.</h2>
+        <p>At Ariana Helena, we believe the most memorable events are the ones that feel unmistakably yours. From the first conversation to the final flourish, our approach is guided by creativity, thoughtful planning and an eye for detail.</p>
+        <p>Whether you are imagining an intimate gathering or a grand celebration, we work with you to shape an experience worth remembering.</p>
+        <div class="signature">Ariana Helena</div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading">
+        <div class="kicker">What we create</div>
+        <h2>Celebrations, considered.</h2>
+        <p>Personalised planning and event coordination for life's meaningful occasions.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-number">01</div><h3>Weddings</h3><p>From intimate ceremonies to elegant receptions, thoughtfully planned around your story.</p></article>
+        <article class="service-card"><div class="service-number">02</div><h3>Milestones</h3><p>Birthdays, anniversaries and once-in-a-lifetime moments, made distinctly yours.</p></article>
+        <article class="service-card"><div class="service-number">03</div><h3>Corporate</h3><p>Refined business gatherings, launches and celebrations with a polished finish.</p></article>
+        <article class="service-card"><div class="service-number">04</div><h3>Private Events</h3><p>Beautifully hosted dinners, soirées and bespoke celebrations for your guests.</p></article>
+      </div>
+    </section>
+
+    <section class="section experience">
+      <div class="experience-copy">
+        <div class="kicker">From vision to reality</div>
+        <h2>Seamless by design.<br>Unforgettable by nature.</h2>
+        <p>We bring structure to the planning process and creativity to every decision. Our service can be shaped around your needs, from guidance on the big picture to coordination of the finer details.</p>
+        <p>Tell us what you are dreaming of. Together, we can start shaping an occasion that feels personal, effortless and beautifully put together.</p>
+        <a class="button" href="#booking">Discuss your event</a>
+      </div>
+      <div class="experience-image" role="img" aria-label="Elegant celebration venue"></div>
+    </section>
+
+    <section class="section locations" id="destinations">
+      <div class="section-heading">
+        <div class="kicker">Across two destinations</div>
+        <h2>A world of possibilities.</h2>
+        <p>Enquiries welcome for events in the United Kingdom and the United States. Availability and travel arrangements are discussed individually.</p>
+      </div>
+      <div class="location-grid">
+        <div class="location-card uk"><div><p>United Kingdom</p><h3>Across the UK</h3></div></div>
+        <div class="location-card us"><div><p>United States</p><h3>Across the USA</h3></div></div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery">
+      <div class="section-heading">
+        <div class="kicker">A little inspiration</div>
+        <h2>The details make the moment.</h2>
+        <p>A glimpse of the atmosphere and thoughtful styling that can inspire your celebration.</p>
+      </div>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85" alt="Elegant wedding reception">
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=85" alt="Beautifully styled event table">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=85" alt="Celebration details">
+        <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=700&q=85" alt="Event floral arrangements">
+        <img src="https://images.unsplash.com/photo-1507504031003-b417219a0f3e?auto=format&fit=crop&w=700&q=85" alt="Elegant event venue">
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="section-heading">
+        <div class="kicker">Your occasion begins here</div>
+        <h2>Let's plan something beautiful.</h2>
+        <p>Share a few details about your event and your preferred destination. Your enquiry will be emailed to our planning team.</p>
+      </div>
+      <form id="enquiry-form" action="https://formsubmit.co/ariahelena1287@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Ariana Helena event enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="form-grid">
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 / +1"></div>
+          <div class="field"><label for="region">Where is your event?</label><select id="region" name="region" required><option value="">Choose a destination</option><option>United Kingdom</option><option>United States</option></select></div>
+          <div class="field"><label for="event">Event type</label><select id="event" name="event" required><option value="">Choose an event</option><option>Wedding</option><option>Birthday or milestone</option><option>Corporate event</option><option>Private celebration</option><option>Other</option></select></div>
+          <div class="field"><label for="date">Preferred event date</label><input id="date" name="date" type="date"></div>
+          <div class="field"><label for="budget">Estimated budget</label><select id="budget" name="budget"><option value="">Select a range</option><option>Under £/$5,000</option><option>£/$5,000 – £/$10,000</option><option>£/$10,000 – £/$25,000</option><option>£/$25,000+</option><option>Not decided yet</option></select></div>
+          <div class="field"><label for="guests">Estimated guest count</label><input id="guests" name="guests" type="number" min="1" placeholder="e.g. 80"></div>
+          <div class="field full"><label for="details">Tell us about your vision</label><textarea id="details" name="details" placeholder="Your ideas, venue preferences, and anything else we should know..."></textarea></div>
+          <div class="field full"><button class="button form-submit" type="submit">Prepare my enquiry</button></div>
+        </div>
+        <p class="form-note">Your enquiry is submitted through FormSubmit and delivered to our email inbox. Please do not include sensitive personal information.</p>
+        <div id="form-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">ARIANA <span>HELENA</span></a>
+    <p>Luxury Event Planning & Management<br>United Kingdom · United States</p>
+    <a class="button" href="#booking">Make an enquiry</a>
+    <div class="footer-line">© <span id="year"></span> Ariana Helena. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
