@@ -63,10 +63,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <form id="enquiryForm" class="form-grid">
 <input id="name" name="name" placeholder="Your full name" autocomplete="name" required>
 <input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
-<select id="eventType" name="eventType" required><option value="">Type of event</option><option>Wedding or engagement</option><option>Private celebration</option><option>Corporate event</option><option>Other</option></select>
+<select id="eventType" name="eventType" required><option value="">Type of event</option><option>Wedding or engagement</option><option>Birthday celebration</option><option>Private celebration</option><option>Corporate event</option><option>Other</option></select>
 <select id="location" name="location" required><option value="">Preferred location</option><option>United Kingdom</option><option>United States</option><option>Other / destination</option></select>
 <input id="date" name="date" placeholder="Preferred date (if known)">
-<input id="guests" name="guests" placeholder="Estimated number of guests">
+<input id="guests" name="guests" placeholder="Estimated number of guests">\n<select id="budget" name="budget" required><option value="">Estimated budget</option><option>Under $1,000</option><option>$1,000 – $3,000</option><option>$3,000 – $5,000</option><option>$5,000 – $10,000</option><option>$10,000 – $20,000</option><option>$20,000+</option><option>Prefer to discuss</option></select>
 <textarea id="message" name="message" placeholder="Tell us a little about your vision..."></textarea>
 <button class="btn full" type="submit">Submit enquiry</button>
 </form>
@@ -86,7 +86,7 @@ document.getElementById('enquiryForm').addEventListener('submit',function(e){
   'Event type: '+get('eventType')+'\\n'+
   'Preferred location: '+get('location')+'\\n'+
   'Preferred date: '+get('date')+'\\n'+
-  'Estimated guests: '+get('guests')+'\\n\\n'+
+  'Estimated guests: '+get('guests')+'\\n'+\n  'Estimated budget: '+get('budget')+'\\n\\n'+
   'Event details: '+get('message')+'\\n\\nThank you.'
  );
  window.location.href='mailto:ariahelena1287@gmail.com?subject='+subject+'&body='+body;
